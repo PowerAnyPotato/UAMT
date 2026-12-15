@@ -3,34 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>UAMT | Ultimate Android App Modding & Frida Injection Toolkit</title>
-    <meta name="title" content="UAMT |Android App Modding,Apk Editor & Frida Injection Toolkit">
-    <meta name="description" content="UAMT is a powerful Termux-based toolkit for Android APK modding.Apk editor pro. Inject Frida Gadgets, patch native libraries (libil2cpp, libunity), and rebuild APKs without root.">
-    <meta name="keywords" content="Android Modding, APK Editor pro, Frida Gadget, Injection, Termux Toolkit, Reverse Engineering Android, APKtool, No Root , libil2cpp patcher, Mt manager, UAMT">
+
+    <title>UAMT v2.0 | Android APK Modding App (~2 MB) & Frida Injection Toolkit</title>
+    <meta name="title" content="UAMT v2.0 | No-Root Android App Modding GUI (~2 MB) & Termux CLI">
+    <meta name="description" content="UAMT v2.0 brings a lightweight (~2 MB) native Android 9+ GUI app plus Termux CLI (uamt 1.4.1). Inject Frida Gadget or custom .so libraries via Native ELF64/32 DT_NEEDED & DEX patching, inspect APKs, ZipAlign (16KB), and v1/v2/v3 sign without root.">
+    <meta name="keywords" content="UAMT, UAMT v2.0, Android Modding App, APK Editor, Frida Gadget Injector, Native ELF Patcher, DEX Patcher, Termux Toolkit, No Root APK Modding, libil2cpp patcher, ZipAlign 16KB, apksig">
     <meta name="robots" content="index, follow">
     <meta name="language" content="English">
-    <meta name="author" content="VarshaWanjari">
+    <meta name="author" content="VarshaWanjari0">
 
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://varshawanjari0.github.io/uamt/">
-    <meta property="og:title" content="UAMT | Ultimate Android App Modding & Frida Injection">
-    <meta property="og:description" content="Inject Frida Gadgets and patch native libraries directly on Android via Termux. No Root Required.">
-    <meta property="og:image" content="https://opengraph.githubassets.com/1/VarshaWanjari0/uamt">
+    <meta property="og:url" content="https://varshawanjari0.github.io/UAMT/">
+    <meta property="og:title" content="UAMT v2.0 | ~2 MB Native Android Modding App & Termux CLI">
+    <meta property="og:description" content="Inject Frida Gadget & custom .so libraries, inspect APKs, toggle manifest flags, ZipAlign, and sign APKs directly on Android 9+ without root.">
+    <meta property="og:image" content="https://opengraph.githubassets.com/1/VarshaWanjari0/Auto-Android-App-Modding-Tool">
 
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:title" content="UAMT | Android Modding Toolkit">
-    <meta property="twitter:description" content="Professional-grade APK modding and Frida injection pipeline for Termux.">
+    <meta property="twitter:title" content="UAMT v2.0 | Android Modding Toolkit">
+    <meta property="twitter:description" content="Lightweight ~2 MB Android 9+ GUI app + Termux CLI for Frida Gadget injection and APK rebuilding.">
 
     <script type="application/ld+json">
     {
       "@context": "https://schema.org/",
       "@type": "SoftwareApplication",
-      "name": "UAMT - Ultimate Auto Android Modding Toolkit",
-      "operatingSystem": "Android",
+      "name": "UAMT - Ultimate Android App Modding Toolkit",
+      "operatingSystem": "Android 9+",
       "applicationCategory": "DeveloperApplication",
-      "description": "Powerful Termux-based Android modding toolkit for Frida injection and APK rebuilding.",
-      "softwareVersion": "2026",
+      "description": "No-root ~2 MB Android GUI app and Termux CLI for Frida Gadget injection, native ELF/DEX patching, APK inspection, ZipAlign, and v1/v2/v3 APK signing.",
+      "softwareVersion": "2.0",
+      "downloadUrl": "https://github.com/VarshaWanjari0/Auto-Android-App-Modding-Tool/releases/latest/download/UAMT-latest.apk",
+      "fileSize": "2.17MB",
       "offers": {
         "@type": "Offer",
         "price": "0.00",
@@ -45,28 +47,34 @@
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-    
+
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050505; color: #f0f0f0; overflow-x: hidden; }
         .mono { font-family: 'JetBrains Mono', monospace; }
-        .glass { background: rgba(15, 15, 15, 0.7); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .glow-blue { box-shadow: 0 0 50px -10px rgba(59, 130, 246, 0.3); }
-        .gradient-text { background: linear-gradient(135deg, #60a5fa, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass { background: rgba(15, 15, 15, 0.72); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glow-blue { box-shadow: 0 0 55px -10px rgba(59, 130, 246, 0.35); }
+        .glow-green { box-shadow: 0 0 55px -10px rgba(16, 185, 129, 0.35); }
+        .gradient-text { background: linear-gradient(135deg, #60a5fa, #34d399, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .cmd-box { background: #000; border-left: 4px solid #3b82f6; word-break: break-all; }
-        .feature-card:hover { border-color: rgba(59, 130, 246, 0.5); transform: translateY(-3px); transition: all 0.3s ease; }
+        .feature-card:hover { border-color: rgba(59, 130, 246, 0.5); transform: translateY(-3px); transition: all 0.25s ease; }
     </style>
 </head>
 <body>
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useEffect } = React;
+        const { useEffect, useState } = React;
 
-        const Feature = ({ icon: Icon, title, children }) => (
+        const REPO_URL = "https://github.com/VarshaWanjari0/Auto-Android-App-Modding-Tool";
+        const LATEST_APK_URL = `${REPO_URL}/releases/latest/download/UAMT-latest.apk`;
+        const RELEASES_URL = `${REPO_URL}/releases`;
+        const SOURCE_V2_URL = `${REPO_URL}/tree/main/uamt-v2`;
+
+        const Feature = ({ icon, title, children }) => (
             <div className="glass p-6 rounded-2xl feature-card border border-white/5">
                 <div className="flex items-center gap-3 mb-4">
                     <div className="bg-blue-600/20 p-2 rounded-lg text-blue-400">
-                        <i data-lucide={Icon} size="20"></i>
+                        <i data-lucide={icon} width="20" height="20"></i>
                     </div>
                     <h2 className="text-lg font-bold tracking-tight">{title}</h2>
                 </div>
@@ -77,140 +85,193 @@
         );
 
         const App = () => {
-            useEffect(() => { lucide.createIcons(); }, []);
+            const [copiedId, setCopiedId] = useState("");
 
-            const copyToClipboard = (text) => {
-                const el = document.createElement('textarea');
-                el.value = text;
-                document.body.appendChild(el);
-                el.select();
-                document.execCommand('copy');
-                document.body.removeChild(el);
-                alert("Command copied to clipboard.");
+            useEffect(() => { lucide.createIcons(); }, [copiedId]);
+
+            const copyToClipboard = (text, id) => {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).catch(() => {});
+                } else {
+                    const el = document.createElement('textarea');
+                    el.value = text;
+                    document.body.appendChild(el);
+                    el.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(el);
+                }
+                setCopiedId(id);
+                setTimeout(() => setCopiedId(""), 2000);
             };
 
             return (
                 <div className="pb-20">
-                    <nav className="flex justify-between items-center px-6 py-8 max-w-7xl mx-auto">
+                    <nav className="flex flex-wrap justify-between items-center gap-4 px-6 py-8 max-w-7xl mx-auto">
                         <div className="text-2xl font-black tracking-tighter flex items-center gap-2">
                             <i data-lucide="cpu" className="text-blue-500"></i>
                             <span className="gradient-text tracking-widest">UAMT</span>
+                            <span className="text-[11px] mono bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">v2.0</span>
                         </div>
-                        <a href="https://github.com/VarshaWanjari0/uamt" className="glass px-5 py-2 rounded-full text-xs font-bold flex items-center gap-2 hover:bg-white/10 transition uppercase tracking-widest">
-                            <i data-lucide="github" size="16"></i> Github
-                        </a>
+                        <div className="flex items-center gap-3">
+                            <a href={LATEST_APK_URL} className="bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2 transition uppercase tracking-wider text-white">
+                                <i data-lucide="download" width="15" height="15"></i> Get APK (~2 MB)
+                            </a>
+                            <a href={REPO_URL} className="glass px-5 py-2 rounded-full text-xs font-bold flex items-center gap-2 hover:bg-white/10 transition uppercase tracking-widest">
+                                <i data-lucide="github" width="16" height="16"></i> GitHub
+                            </a>
+                        </div>
                     </nav>
 
-                    <header className="max-w-6xl mx-auto px-6 pt-10 pb-20 text-center">
-                        <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-widest">
-                            Non-Root ✅ GUI coming 🔜
+                    <header className="max-w-6xl mx-auto px-6 pt-8 pb-16 text-center">
+                        <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest">
+                            No Root ✅ • Native Android App v2.0 Released (~2 MB) 🚀
                         </div>
                         <h1 className="text-5xl md:text-7xl font-extrabold mb-6 leading-tight tracking-tight">
                             Android App
-                            <br/> <span className="gradient-text">Modding Tool</span>
+                            <br/> <span className="gradient-text">Modding Toolkit</span>
                         </h1>
-                        <p className="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto mb-10">
-                            Professional Termux infrastructure for <strong>Frida Gadget injection</strong>, <strong>native library patching</strong>, and automated <strong>APK build pipelines</strong>. 📱⚡
+                        <p className="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto mb-8">
+                            Lightweight <strong>~2 MB Android 9+ GUI App</strong> &amp; <strong>Termux CLI</strong> for <strong>Frida Gadget injection</strong>, <strong>native ELF/DEX patching</strong>, <strong>APK inspection</strong>, and <strong>ZipAlign + v1/v2/v3 signing</strong>. 📱⚡
                         </p>
 
-                        <div className="max-w-xl mx-auto mb-8">
-                            <div className="glass p-2 rounded-2xl glow-blue">
-                                <div className="bg-black rounded-xl p-5 flex flex-col gap-4">
-                                    <div className="flex justify-between items-center text-[10px] mono text-gray-500 font-bold uppercase tracking-[0.2em]">
-                                        <span>System Installation</span>
-                                        <span className="text-blue-500">Python 3.x Required</span>
+                        <div className="flex flex-wrap justify-center items-center gap-2 mb-10">
+                            <a href={`${REPO_URL}/stargazers`}><img src="https://img.shields.io/github/stars/VarshaWanjari0/Auto-Android-App-Modding-Tool?style=for-the-badge&logo=github&label=Stars&color=F59E0B&labelColor=111827" alt="GitHub Stars" /></a>
+                            <a href={RELEASES_URL}><img src="https://img.shields.io/github/downloads/VarshaWanjari0/Auto-Android-App-Modding-Tool/total?style=for-the-badge&logo=android&logoColor=white&label=APK%20Downloads&color=10B981&labelColor=111827" alt="APK Downloads" /></a>
+                            <a href="https://pepy.tech/projects/uamt"><img src="https://img.shields.io/pepy/dt/uamt?style=for-the-badge&logo=pypi&logoColor=white&label=PyPI%20Downloads&color=06B6D4&labelColor=111827" alt="PyPI Downloads" /></a>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto mb-10 text-left">
+                            <div className="glass p-2 rounded-2xl glow-green border border-emerald-500/20">
+                                <div className="bg-black rounded-xl p-6 flex flex-col justify-between h-full gap-5">
+                                    <div>
+                                        <div className="flex justify-between items-center text-[10px] mono text-gray-500 font-bold uppercase tracking-[0.2em] mb-3">
+                                            <span>Recommended • Standalone GUI</span>
+                                            <span className="text-emerald-400">Android 9+ • ~2.17 MB</span>
+                                        </div>
+                                        <h2 className="text-2xl font-extrabold text-white mb-2 flex items-center gap-2">
+                                            <i data-lucide="smartphone" className="text-emerald-400"></i> Native Android App v2.0
+                                        </h2>
+                                        <p className="text-gray-400 text-sm leading-relaxed">
+                                            Install once and run everything on-device with zero Termux dependencies: Frida Gadget / custom <code>.so</code> injection, ELF64/32 + DEX fallback, APK Inspector, 16KB ZipAlign, and v1/v2/v3 signing.
+                                        </p>
                                     </div>
-                                    <code className="text-left mono text-blue-400 text-sm md:text-base bg-[#0a0a0a] p-3 rounded-lg border border-white/5">
-                                        pip install uamt
-                                    </code>
-                                    <button 
-                                        onClick={() => copyToClipboard("pip install uamt")}
-                                        className="w-full bg-blue-600 hover:bg-blue-700 text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.98]"
+                                    <div className="flex flex-col sm:flex-row gap-3">
+                                        <a href={LATEST_APK_URL} className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-3.5 px-5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.98] text-sm">
+                                            <i data-lucide="download" width="18" height="18"></i> DOWNLOAD LATEST APK
+                                        </a>
+                                        <a href={SOURCE_V2_URL} className="bg-white/10 hover:bg-white/20 border border-white/10 text-white py-3.5 px-4 rounded-xl font-bold flex items-center justify-center gap-2 transition-all text-sm">
+                                            <i data-lucide="code-2" width="18" height="18"></i> Source
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="glass p-2 rounded-2xl glow-blue border border-blue-500/20">
+                                <div className="bg-black rounded-xl p-6 flex flex-col justify-between h-full gap-5">
+                                    <div>
+                                        <div className="flex justify-between items-center text-[10px] mono text-gray-500 font-bold uppercase tracking-[0.2em] mb-3">
+                                            <span>Termux CLI • v1.4.1</span>
+                                            <span className="text-blue-400">Python 3.8+</span>
+                                        </div>
+                                        <h2 className="text-2xl font-extrabold text-white mb-2 flex items-center gap-2">
+                                            <i data-lucide="terminal" className="text-blue-400"></i> Termux TUI Package
+                                        </h2>
+                                        <code className="block mono text-blue-400 text-sm bg-[#0a0a0a] p-3.5 rounded-lg border border-white/5 mb-3">
+                                            pip install --upgrade uamt &amp;&amp; uamt
+                                        </code>
+                                        <p className="text-xs text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3 leading-relaxed">
+                                            <strong>Frida Listen Mode Tip:</strong> Install <code>frida-python</code> (<code>frida</code> / <code>frida-tools</code>) in Termux with the <strong>exact same version</strong> as your injected Frida Gadget, or use <strong>Script mode</strong> inside the APK app with no CLI needed!
+                                        </p>
+                                    </div>
+                                    <button
+                                        onClick={() => copyToClipboard("pip install --upgrade uamt && uamt", "hero-cli")}
+                                        className="w-full bg-blue-600 hover:bg-blue-500 text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.98] text-sm"
                                     >
-                                        <i data-lucide="terminal" size="18"></i> COPY INSTALL COMMAND
+                                        <i data-lucide={copiedId === "hero-cli" ? "check" : "copy"} width="18" height="18"></i>
+                                        {copiedId === "hero-cli" ? "COPIED TO CLIPBOARD!" : "COPY TERMUX INSTALL COMMAND"}
                                     </button>
                                 </div>
                             </div>
-                            <p className="mt-4 text-purple-400 font-semibold text-xs flex items-center justify-center gap-2 uppercase tracking-widest">
-                                <i data-lucide="clock" size="14"></i> Development cycle paused until March 2026
-                            </p>
                         </div>
 
                         <div className="flex flex-wrap justify-center gap-4">
-                            <a href="https://github.com/VarshaWanjari0/Auto-Android-App-Modding-Tool/blob/main/catalog.md" className="bg-white/10 border border-white/10 px-6 py-3 rounded-xl font-bold text-sm hover:bg-white/20 transition-all flex items-center gap-2">
-                                <i data-lucide="list"></i> View Catalog
+                            <a href={RELEASES_URL} className="bg-white/10 border border-white/10 px-6 py-3 rounded-xl font-bold text-sm hover:bg-white/20 transition-all flex items-center gap-2">
+                                <i data-lucide="tag" width="16" height="16"></i> All Releases
                             </a>
-                            <a href="https://f-droid.org/en/packages/com.termux/" className="bg-blue-600 px-6 py-3 rounded-xl font-bold text-sm shadow-lg hover:bg-blue-700 transition-all flex items-center gap-2">
-                                <i data-lucide="download"></i> Get Termux (F-Droid)
+                            <a href={`${REPO_URL}/blob/main/catalog.md`} className="bg-white/10 border border-white/10 px-6 py-3 rounded-xl font-bold text-sm hover:bg-white/20 transition-all flex items-center gap-2">
+                                <i data-lucide="list" width="16" height="16"></i> View CLI Catalog
+                            </a>
+                            <a href="https://f-droid.org/en/packages/com.termux/" className="bg-white/10 border border-white/10 px-6 py-3 rounded-xl font-bold text-sm hover:bg-white/20 transition-all flex items-center gap-2">
+                                <i data-lucide="terminal-square" width="16" height="16"></i> Get Termux (F-Droid)
                             </a>
                         </div>
-                        <p className="mt-6 text-yellow-500 font-medium text-xs uppercase tracking-widest animate-pulse">✨ Upcoming features in development...</p>
                     </header>
 
-                    <section className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-32">
-                        <Feature icon="layers" title="Injection Module 🧩">
-                            <p>⚡ <strong>Frida Gadget</strong> integration (Listen/Wait/Script)</p>
-                            <p>🧬 Custom .so native library deployment</p>
-                            <p>📥 Automated multi-ABI architecture support</p>
-                        </Feature>
-                        
-                        <Feature icon="brain-circuit" title="Smart Analysis 🧠">
-                            <p>🤖 Heuristic detection for <strong>Patchelf</strong> or <strong>Smali</strong> methods</p>
-                            <p>🔍 Targeted discovery of <strong>libil2cpp.so</strong> and <strong>libunity.so</strong></p>
+                    <section className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-28">
+                        <Feature icon="layers" title="Injection Engine 🧩">
+                            <p>⚡ <strong>Frida Gadget</strong> integration (Listen, Wait, Pre-injected Script, Custom JSON)</p>
+                            <p>🧬 Inject any custom <code>.so</code> native library</p>
+                            <p>📥 Multi-ABI support (<code>arm64-v8a</code>, <code>armeabi-v7a</code>, <code>x86_64</code>, <code>x86</code>)</p>
                         </Feature>
 
-                        <Feature icon="package" title="Build Architecture 🛠️">
-                            <p>🏗️ Integrated <strong>APK rebuilding</strong> pipeline</p>
-                            <p>📦 Optimized <strong>Zipalign</strong> & V1/V2/V3 signing</p>
-                            <p>🗜️ Automated Frida asset management</p>
+                        <Feature icon="brain-circuit" title="Native ELF + DEX Fallback 🧠">
+                            <p>🔵 Pure-Kotlin <strong>ELF64 &amp; ELF32 <code>DT_NEEDED</code></strong> patching (no external <code>patchelf</code>)</p>
+                            <p>🟣 Automatic <strong><code>smali-dexlib2</code></strong> DEX fallback into Launch Activity / <code>&lt;clinit&gt;</code></p>
+                            <p>🔍 Auto-detects <code>libil2cpp.so</code>, <code>libunity.so</code>, <code>libflutter.so</code> &amp; app libs</p>
                         </Feature>
 
-                        <Feature icon="palette" title="Interface Design 🎨">
-                            <p>🖥️ Curses-based Interactive TUI environment</p>
-                            <p>📂 High-performance integrated file navigation</p>
-                            <p>✨ Refined layout for terminal emulators</p>
+                        <Feature icon="package" title="Fast Align & Signer 🛠️">
+                            <p>🏗️ Raw-copy ZipAligner skips unnecessary re-compression</p>
+                            <p>📦 Enforces 4-byte <code>resources.arsc</code> &amp; 16KB <code>.so</code> alignment</p>
+                            <p>🔐 Google <code>apksig</code> v1 / v2 / v3 signing right on-device</p>
                         </Feature>
 
-                        <Feature icon="shield-check" title="Security & Integrity 🛡️">
-                            <p>🔐 Automatic <strong>INTERNET permission</strong> injection</p>
-                            <p>🧯 Intelligent APK structural error reduction</p>
-                            <p>🔌 Streamlined Frida Gadget connectivity</p>
+                        <Feature icon="sliders-horizontal" title="Manifest &amp; Inspector 🔍">
+                            <p>📋 Full APK Inspector (label, package, SDKs, permissions, ABIs, major lib)</p>
+                            <p>🐞 Toggle <strong>Force Debuggable</strong>, <strong>Allow Backup</strong> &amp; <strong>Allow Cleartext HTTP</strong></p>
+                            <p>🌐 Auto-adds <code>INTERNET</code> permission when missing in Listen mode</p>
                         </Feature>
 
-                        <Feature icon="zap" title="Automation Engine ⚙️">
-                            <p>🚀 Automated dependency resolution</p>
-                            <p>📱 Optimized for mobile <strong>ARM environments</strong></p>
-                            <p>🔌 Binary execution via <span className="text-blue-400 font-bold mono">uamt</span></p>
+                        <Feature icon="wifi" title="Gadget Downloader &amp; Tester 🔌">
+                            <p>⬇️ Fetch latest Frida Gadget releases per ABI directly inside the app</p>
+                            <p>🗜️ Built-in <code>.xz</code> decompression &amp; local cache manager</p>
+                            <p>📡 Live TCP tester (<code>127.0.0.1:27042</code>) + ready-to-copy <code>frida -H</code> command</p>
+                        </Feature>
+
+                        <Feature icon="zap" title="Built for Speed &amp; Modularity ⚙️">
+                            <p>📱 Pure AndroidX + Kotlin UI (~2 MB APK, zero Compose bloat)</p>
+                            <p>🚀 Device-adaptive multi-core parallel DEX/ELF processing</p>
+                            <p>🔌 Modular <code>ModFeature</code> pipeline ready for new plugins</p>
                         </Feature>
                     </section>
 
-                    <section className="max-w-4xl mx-auto px-6 mb-32">
+                    <section className="max-w-4xl mx-auto px-6 mb-28">
                         <div className="glass rounded-[2rem] p-8 md:p-12 border-blue-500/10">
                             <h2 className="text-3xl font-bold mb-10 flex items-center gap-4 tracking-tight">
-                                <i data-lucide="book-open" className="text-blue-500"></i> Deployment Instructions
+                                <i data-lucide="book-open" className="text-blue-500"></i> Quick Start Guide
                             </h2>
                             <div className="space-y-10">
                                 <div className="flex gap-6">
-                                    <div className="bg-blue-600 w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center font-bold shadow-lg shadow-blue-600/20">1</div>
+                                    <div className="bg-emerald-600 w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center font-bold shadow-lg shadow-emerald-600/20">1</div>
                                     <div>
-                                        <h3 className="font-bold mb-1 text-base">Environmental Setup 🐧</h3>
-                                        <p className="text-gray-400 text-sm">Deploy the latest <strong>Termux build via F-Droid</strong> for package compatibility. Play Store builds are deprecated.</p>
+                                        <h3 className="font-bold mb-1 text-base">Native GUI App (Easiest • ~2 MB) 📱</h3>
+                                        <p className="text-gray-400 text-sm">Download <a href={LATEST_APK_URL} className="text-emerald-400 underline font-semibold">UAMT-latest.apk</a>, install it on Android 9+, download a Frida Gadget in the <strong>Gadgets</strong> tab, pick your target APK, and tap <strong>Inject</strong>.</p>
                                     </div>
                                 </div>
                                 <div className="flex gap-6">
                                     <div className="bg-blue-600 w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center font-bold">2</div>
                                     <div className="w-full">
-                                        <h3 className="font-bold mb-1 text-base">Initialization 🛠️</h3>
-                                        <p className="text-gray-400 text-sm mb-4">Execute the following sequence to prepare the local environment:</p>
+                                        <h3 className="font-bold mb-1 text-base">Termux CLI / Frida Connection 🐧</h3>
+                                        <p className="text-gray-400 text-sm mb-4">If you prefer the TUI or want to attach over <code>127.0.0.1:27042</code>, match your Termux <code>frida-python</code> version to the injected Gadget:</p>
                                         <div className="cmd-box p-5 rounded-2xl relative bg-black border border-white/5">
-                                            <code className="mono text-[11px] md:text-sm text-green-400 leading-relaxed block">
-                                                pkg update && pkg upgrade -y && pkg install python -y && termux-setup-storage && pip install uamt
+                                            <code className="mono text-[11px] md:text-sm text-green-400 leading-relaxed block pr-10">
+                                                pkg update &amp;&amp; pkg upgrade -y &amp;&amp; pkg install python -y &amp;&amp; termux-setup-storage &amp;&amp; pip install --upgrade uamt
                                             </code>
-                                            <button 
-                                                onClick={() => copyToClipboard("pkg update && pkg upgrade -y && pkg install python -y && termux-setup-storage && pip install uamt")}
+                                            <button
+                                                onClick={() => copyToClipboard("pkg update && pkg upgrade -y && pkg install python -y && termux-setup-storage && pip install --upgrade uamt", "setup-cmd")}
                                                 className="absolute top-2 right-2 p-2 bg-white/5 rounded-lg hover:bg-white/10 text-gray-400"
                                             >
-                                                <i data-lucide="copy" size="16"></i>
+                                                <i data-lucide={copiedId === "setup-cmd" ? "check" : "copy"} width="16" height="16"></i>
                                             </button>
                                         </div>
                                     </div>
@@ -218,8 +279,8 @@
                                 <div className="flex gap-6">
                                     <div className="bg-blue-600 w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center font-bold">3</div>
                                     <div>
-                                        <h3 className="font-bold mb-1 text-base">Toolkit Activation 🚀</h3>
-                                        <p className="text-gray-400 text-sm">Initialize the interface by entering <span className="text-blue-400 font-bold mono">uamt</span>. Configure Frida assets through the internal update menu.</p>
+                                        <h3 className="font-bold mb-1 text-base">Run &amp; Attach 🚀</h3>
+                                        <p className="text-gray-400 text-sm">Launch the TUI anytime with <span className="text-blue-400 font-bold mono">uamt</span>, or attach to an app patched in Listen mode via <span className="text-emerald-400 font-bold mono">frida -H 127.0.0.1:27042 -n Gadget</span>.</p>
                                     </div>
                                 </div>
                             </div>
@@ -229,26 +290,26 @@
                     <section className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
                         <div className="glass p-8 rounded-3xl border-white/5">
                             <h2 className="text-sm font-bold mb-4 flex items-center gap-2 text-blue-500 uppercase tracking-widest">
-                                <i data-lucide="search" size="18"></i> Research Use Cases
+                                <i data-lucide="search" width="18" height="18"></i> Research Use Cases
                             </h2>
                             <div className="flex flex-wrap gap-2">
-                                {["APK Modding", "Frida Injection", "Reverse Engineering", "Security Research", "Automation"].map(tag => (
+                                {["APK Modding", "Frida Injection", "ELF / DEX Patching", "Reverse Engineering", "Security Research", "16KB ZipAlign"].map(tag => (
                                     <span key={tag} className="bg-white/5 px-3 py-1 rounded text-[10px] font-bold text-gray-400 uppercase tracking-tighter">/ {tag}</span>
                                 ))}
                             </div>
                         </div>
                         <div className="bg-red-500/5 border border-red-500/20 p-8 rounded-3xl">
                             <h2 className="text-sm font-bold mb-2 flex items-center gap-2 text-red-400 uppercase tracking-widest">
-                                <i data-lucide="shield-alert" size="18"></i> Regulatory Disclaimer
+                                <i data-lucide="shield-alert" width="18" height="18"></i> Disclaimer
                             </h2>
-                            <p className="text-[11px] text-red-200/60 leading-relaxed uppercase tracking-tighter">
-                                UAMT is intended for educational and authorized research only. Users must comply with local laws and ownership rights.
+                            <p className="text-[11px] text-red-200/70 leading-relaxed">
+                                UAMT is intended strictly for educational use, Android debugging, authorized security research, and applications you own or have explicit permission to modify.
                             </p>
                         </div>
                     </section>
 
-                    <footer className="text-center py-10 border-t border-white/5 opacity-40">
-                        <p className="text-[10px] font-bold uppercase tracking-[0.3em]">UAMT • 2026 for Android🐧</p>
+                    <footer className="text-center py-10 border-t border-white/5 opacity-50">
+                        <p className="text-[10px] font-bold uppercase tracking-[0.3em]">UAMT v2.0 • Android &amp; Termux</p>
                     </footer>
                 </div>
             );
